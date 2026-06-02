@@ -25,21 +25,17 @@ log.
 
 ## Install
 
-> Note: the repository URL below is a placeholder. Replace
-> `<org>` with the actual GitHub organization or user before
-> publishing.
-
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/<org>/dual-log-memory.git
+git clone https://github.com/gmrmk/dual-log-memory.git
 cp -r dual-log-memory/dual-log-memory ~/.claude/skills/
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/<org>/dual-log-memory.git
+git clone https://github.com/gmrmk/dual-log-memory.git
 Copy-Item -Path .\dual-log-memory\dual-log-memory -Destination "$env:USERPROFILE\.claude\skills\" -Recurse
 ```
 
@@ -94,15 +90,11 @@ project.
 ## Sibling skill
 
 **ai-pairing-playbook** — A reciprocal prompting reference for
-sustained LLM-assisted work. Five shifts the user can adopt to
+sustained LLM-assisted work. Six shifts the user can adopt to
 make Claude more effective. Together with dual-log-memory they
 form the memory plus communication layer for long-running work.
 
-> Note: the repository URL below is a placeholder. Replace
-> `<org>` with the actual GitHub organization or user before
-> publishing.
-
-→ https://github.com/<org>/ai-pairing-playbook
+→ https://github.com/gmrmk/ai-pairing-playbook
 
 ## License
 
