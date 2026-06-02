@@ -1,4 +1,4 @@
-﻿---
+---
 name: dual-log-memory
 description: Use when setting up cross-session memory for LLM-assisted technical work. Establishes a dual-log architecture - a fix log for what broke, an insight log for what worked - with a synthesis protocol that applies trust-but-verify symmetrically, plus sunset rules that retire unused guidelines.
 ---

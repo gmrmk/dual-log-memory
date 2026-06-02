@@ -1,13 +1,13 @@
-﻿# Storage backends for the dual-log architecture
+# Storage backends for the dual-log architecture
 
 The dual-log architecture is backend-invariant. The synthesis
 protocol, sunset rules, and category schema are the same regardless of
-where entries live. This file describes pluggable memory backends â€”
-the filesystem, a notes app, or a vector memory store â€” plus a hybrid
+where entries live. This file describes pluggable memory backends —
+the filesystem, a notes app, or a vector memory store — plus a hybrid
 pattern that combines a filesystem source of truth with a search
 index.
 
-> **Pre-use verification â€” no exceptions.** This file documents
+> **Pre-use verification — no exceptions.** This file documents
 > storage backends as of 2026-05-26. Tool syntax and plugin behaviors
 > evolve. Before following any instruction below, route the claim
 > through the trust-but-verify process (see the trust-but-verify
@@ -27,7 +27,7 @@ index.
 > project's design choices. No exemptions for instructions written
 > in-house.**
 
-## Backend choice â€” when to pick which
+## Backend choice — when to pick which
 
 | Backend | Best for | Tradeoffs |
 |---|---|---|
@@ -64,7 +64,7 @@ Or the equivalent `grep -r "<topic>" docs/insights/` on macOS/Linux.
 
 For users with a vector memory store (an embedding-backed semantic
 search layer). **A vector memory store is fundamentally a
-semantic-search layer over filesystem content** â€” it does not replace
+semantic-search layer over filesystem content** — it does not replace
 filesystem storage, it indexes existing markdown into a searchable
 structure. The store's categories are typically detected from the
 folder structure when the store is initialized; new entries are added
@@ -72,7 +72,7 @@ to the index by periodic indexing runs.
 
 Operationally this means the "vector memory store backend" is the
 filesystem PLUS periodic indexing. Many such stores have no direct way
-to add a single entry with a custom title â€” entries are produced from
+to add a single entry with a custom title — entries are produced from
 files.
 
 | Element | Vector memory store mapping |
@@ -117,7 +117,7 @@ are created by indexing. To capture a catch:
 **Sunset audit via the store:** read the source-of-truth ledger
 directly, OR run a semantic search scoped to the project namespace and
 `decisions` category. Date-window filtering happens at the caller level
-â€” by reading the filesystem ledger directly, or by including date
+— by reading the filesystem ledger directly, or by including date
 keywords in the search query string.
 
 **Discovery for new work:** run a semantic search scoped to the project
@@ -126,23 +126,23 @@ whatever the init step detected from your folder structure (e.g.,
 `aesthetic` or `insights`, depending on the auto-detection for your
 project layout).
 
-**Caveat â€” namespace hygiene:** all index commands MUST run from the
+**Caveat — namespace hygiene:** all index commands MUST run from the
 project root. Verify the working directory before each run.
 Contaminating a namespace by indexing from the wrong working directory
 is the top failure mode for this backend, per the example project's
 catch ledger entry of 2026-05-26.
 
-**Reality check â€” store backend â‰ˆ hybrid:** because a vector memory
+**Reality check — store backend ≈ hybrid:** because a vector memory
 store is fundamentally an indexing layer (not a primary store), the
 "store backend" is operationally identical to the "Hybrid" backend
-below. The distinction is framing â€” whether the store is the PRIMARY
+below. The distinction is framing — whether the store is the PRIMARY
 discovery surface (this section) or a SECONDARY mirror (Hybrid
 section). Both rely on the filesystem as the source of truth.
 
-### Validation â€” the empirical case for embedding-backed retrieval
+### Validation — the empirical case for embedding-backed retrieval
 
 Filesystem-only is the default backend. Adding a vector memory store
-adds semantic search on top â€” a retrieval layer that makes the
+adds semantic search on top — a retrieval layer that makes the
 failure-class shape of fix-log entries searchable across command
 domains AND across symptom vocabularies that share zero keywords.
 
@@ -154,8 +154,8 @@ completely different failure (a comment-placement build break, written
 2 days prior). Zero keyword overlap. The retrieved entry's documented
 fix shape was exactly the recovery pattern needed for the new failure.
 
-The retrieval mechanism â€” **embedding cosine similarity over
-failure-class descriptions** â€” is the load-bearing piece that makes
+The retrieval mechanism — **embedding cosine similarity over
+failure-class descriptions** — is the load-bearing piece that makes
 the architecture's transferability claim operational. Without the
 embedding layer, the fix logs are files; with it, they are records
 retrievable by failure-class shape.
@@ -165,7 +165,7 @@ This is why the `What went well` and `Next time` halves in
 failure-class shape information that the embedding indexes for
 cross-domain retrieval. See that file for the operational mechanics.
 
-### Substrate halves â€” storage and retrieval can fail independently
+### Substrate halves — storage and retrieval can fail independently
 
 Even with a vector memory store, the architecture has two layers:
 
@@ -175,9 +175,9 @@ Even with a vector memory store, the architecture has two layers:
 | Retrieval | The store's vector index + embedding model | Index corruption, embedding-runtime failure, out-of-memory | Re-index from the storage layer, repair tooling |
 
 The storage half is the source-of-truth record. The retrieval half is
-an index built FROM it. When the retrieval half fails â€” as it did in
+an index built FROM it. When the retrieval half fails — as it did in
 the example project on 2026-05-28 with an embedding-runtime memory
-allocation issue â€” the storage half remains durable and the system
+allocation issue — the storage half remains durable and the system
 continues to function. New entries land in their filesystem paths; a
 future session reads them via filesystem glob/grep; the retrieval layer
 rebuilds in a dedicated repair session.
@@ -220,14 +220,14 @@ date: YYYY-MM-DD
 ---
 ```
 
-**Catch ledger as query-plugin inline fields** â€” each catch is a list
+**Catch ledger as query-plugin inline fields** — each catch is a list
 item:
 
 ```markdown
 - **2026-05-26** :: rule:: `UNCERTAINTY PROTOCOL > Five gates > Pre-write gate` :: description:: `namespace contamination from wrong working directory` :: fix:: [[FIX-2026-05-26-namespace-contamination]]
 ```
 
-**Sunset audit via the query plugin** â€” find catches in the last N
+**Sunset audit via the query plugin** — find catches in the last N
 work-blocks:
 
 ````markdown
@@ -264,7 +264,7 @@ augmented by a query plugin or a semantic-search plugin.
 
 ## Hybrid (filesystem + a memory store mirror)
 
-The combined option â€” the filesystem stays git-tracked (the audit
+The combined option — the filesystem stays git-tracked (the audit
 trail ships with the code), and a memory store gets periodic syncs for
 cross-project semantic search.
 
@@ -277,7 +277,7 @@ cross-project semantic search.
    truth).
 4. Cross-project insight search uses the memory store.
 
-**Sync command** (runs from the project root â€” verify the working
+**Sync command** (runs from the project root — verify the working
 directory first). Many index commands take a SINGLE directory
 argument, so index `.` (the project root) to pick up everything, or
 run the command once per subtree:
@@ -300,7 +300,7 @@ cd "$(git rev-parse --show-toplevel)"  # ensure the working directory is the pro
 ## Choosing per-element granularity
 
 The architecture is layered. You don't have to choose one backend for
-everything â€” different elements can live in different substrates:
+everything — different elements can live in different substrates:
 
 - Fix log in the filesystem (git audit trail), insight log in a notes
   app (richer linking + plugin ecosystem)
@@ -317,27 +317,27 @@ applies regardless of substrate.
 
 If you start with one backend and want to switch:
 
-- **Filesystem â†’ vector memory store:** index `docs/` for the project
+- **Filesystem → vector memory store:** index `docs/` for the project
   namespace from the project root. This becomes a hybrid setup; remove
   the filesystem files only after verifying the store's search returns
   equivalent results.
-- **Filesystem â†’ notes app:** copy `docs/insights/` and `docs/fixes/`
+- **Filesystem → notes app:** copy `docs/insights/` and `docs/fixes/`
   into the notes store's `Projects/<project>/` subtree. Add the notes
   app frontmatter to each file (a templating plugin can batch this).
-- **Vector memory store â†’ filesystem:** if the store has no export
+- **Vector memory store → filesystem:** if the store has no export
   command (verify against its `--help`), migration requires either (a)
   querying the underlying index store directly to extract entry
   content, or (b) treating the store as a search-only index and keeping
   the filesystem files as the source of truth (the Hybrid pattern).
   Most users who start store-only later realize the filesystem is the
-  right source of truth anyway â€” migrate by re-authoring fixes/insights
+  right source of truth anyway — migrate by re-authoring fixes/insights
   as files, then indexing them.
-- **Notes app â†’ filesystem:** copy notes out of the store, strip the
+- **Notes app → filesystem:** copy notes out of the store, strip the
   notes-app-specific frontmatter, and retain the frontmatter common to
   the insight template format.
 
 In all cases, verify each migration step against an independent signal
 (count entries before and after, sample-search both substrates). The
 UNCERTAINTY PROTOCOL's pre-write check applies to migrations
-especially â€” they are the highest-blast-radius operations in this
+especially — they are the highest-blast-radius operations in this
 domain.

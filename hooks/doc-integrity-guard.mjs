@@ -1,4 +1,4 @@
-﻿// hooks/doc-integrity-guard.mjs
+// hooks/doc-integrity-guard.mjs
 //
 // PreToolUse guard (Write|Edit) protecting the project's attribution ledger and
 // long-lived documentation logs from accidental destructive edits. Companion to

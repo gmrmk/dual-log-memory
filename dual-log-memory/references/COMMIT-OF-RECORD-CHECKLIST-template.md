@@ -1,17 +1,17 @@
-﻿# Commit-of-record checklist template
+# Commit-of-record checklist template
 
 Drop into `docs/decisions/COMMIT-OF-RECORD-CHECKLIST.md` at project
 setup. This is the operational layer that makes the dual-log + sunset
 architecture load-bearing.
 
-## File content (verbatim â€” copy into project)
+## File content (verbatim — copy into project)
 
 ```markdown
 # Commit-of-record checklist
 
 Before any commit-of-record (work-block closure, milestone commit,
 release tag), work through this checklist. Each item is a checkpoint.
-Skipping an item is a process gap â€” record it in `GOVERNANCE-CATCHES.md`
+Skipping an item is a process gap — record it in `GOVERNANCE-CATCHES.md`
 against rule path *"CLAUDE.md > Commit-of-record checklist > item N"*.
 
 ## Pre-commit checklist
@@ -30,7 +30,7 @@ store's index command for the project namespace.
 Surface the entry-delta in the commit body. `Entries filed: 0` means
 investigate before committing.
 
-### 3. Synthesis protocol â€” did anything work well this work-block?
+### 3. Synthesis protocol — did anything work well this work-block?
 
 After substantive work, ask:
 
@@ -48,17 +48,17 @@ If yes, route it through the synthesis protocol:
 This item is the architecture's weakest point. Without enforcement at
 commit time, the insight log decays into filler by default.
 
-### 4. Rule catches â€” what did rules catch this work-block?
+### 4. Rule catches — what did rules catch this work-block?
 
 Append entries to `docs/decisions/GOVERNANCE-CATCHES.md`:
 
 ```
-YYYY-MM-DD | <rule path> | <one-line catch> | <fix-log ref or â€”> | <status>
+YYYY-MM-DD | <rule path> | <one-line catch> | <fix-log ref or —> | <status>
 ```
 
 Status: `open` | `mitigated` | `closed`.
 
-### 5. Rule consultations â€” which rules were invoked?
+### 5. Rule consultations — which rules were invoked?
 
 Surface in the commit body which rules were *consulted* this
 work-block (consulted = considered before acting):
@@ -67,12 +67,12 @@ work-block (consulted = considered before acting):
 
 This is the denominator for the retirement audit. Self-reported.
 
-### 6. Catch closure â€” any open catches resolved this work-block?
+### 6. Catch closure — any open catches resolved this work-block?
 
 Scan `GOVERNANCE-CATCHES.md` for `open` entries that this work-block's
 work has resolved. Update the status. Surface:
 
-> Catches closed: YYYY-MM-DD <description> (open â†’ closed)
+> Catches closed: YYYY-MM-DD <description> (open → closed)
 
 ### 7. Orientation refresh (if you maintain an orientation file)
 
@@ -80,7 +80,7 @@ If this is a work-block closure (not a sub-task commit), update the
 orientation file's current-state and next-moves sections BEFORE the
 commit lands. Confirm in the body:
 
-> Orientation refreshed: Y â€” current state reflects new commit
+> Orientation refreshed: Y — current state reflects new commit
 
 ### 8. Review pass (substantial work-blocks)
 
@@ -99,8 +99,8 @@ work-block or explicitly defer with written justification.
 Before running `git commit`, briefly state:
 
 > Pre-commit checklist complete. About to commit <X>. Entry-delta:
-> <N>. Insights filed: <list or â€”>. Catches: <list or â€”>. Catches
-> closed: <list or â€”>. Orientation: refreshed.
+> <N>. Insights filed: <list or —>. Catches: <list or —>. Catches
+> closed: <list or —>. Orientation: refreshed.
 
 ### 11. Attribution ledger entry append (work-block closures only)
 
@@ -111,14 +111,14 @@ INSIGHT, rule change, shipped milestone/feature), append a new entry to
 
 Three required parts per entry:
 
-- **Inherited context** â€” what this session read from prior sessions'
+- **Inherited context** — what this session read from prior sessions'
   artifacts and applied operationally (bulleted list, each bullet cites
   the artifact path + the operational moment)
-- **Work delivered** â€” what this session produced for later sessions
+- **Work delivered** — what this session produced for later sessions
   (bulleted list of artifacts produced + optional free-form note to the
   next session)
-- **Attribution** â€” specific prior-session work that was demonstrably
-  load-bearing this session (short prose, evidenced â€” each note cites a
+- **Attribution** — specific prior-session work that was demonstrably
+  load-bearing this session (short prose, evidenced — each note cites a
   specific artifact path AND a specific moment where it was load-
   bearing; generic acknowledgement is the failure mode this discipline
   blocks)
@@ -141,11 +141,11 @@ Item 10 applies always.
 The dual-log + sunset architecture is good at turning incidents into
 learning. The architecture review identified five structural gaps:
 
-1. Synthesis protocol lacked enforcement â†’ solved by item 3
-2. Orientation file drifted stale â†’ solved by item 7
-3. Catch ledger lacked an invocation denominator â†’ solved by item 5
-4. Caught failures lacked closure â†’ solved by items 4 + 6 + 9
-5. Attribution capture lacked a write step â†’ solved by item 11
+1. Synthesis protocol lacked enforcement → solved by item 3
+2. Orientation file drifted stale → solved by item 7
+3. Catch ledger lacked an invocation denominator → solved by item 5
+4. Caught failures lacked closure → solved by items 4 + 6 + 9
+5. Attribution capture lacked a write step → solved by item 11
 
 Skipping items = process drift = a recordable catch. Apply the
 trust-but-verify check to the checklist itself.
@@ -153,7 +153,7 @@ trust-but-verify check to the checklist itself.
 
 ## Customization notes
 
-The checklist is **work-block agnostic** â€” "work-block" maps to a
+The checklist is **work-block agnostic** — "work-block" maps to a
 milestone, sprint, research milestone, chapter (writing project), etc.
 Replace `<project>` with your memory store namespace name or
 equivalent.
@@ -167,7 +167,7 @@ Items 1 and 2 are backend-specific:
 - **Notes app backend:** item 2 is "save the notes store + verify sync
   if it is cloud-synced"
 
-Items 3â€“6 + 9 + 11 are backend-invariant â€” the dual-log + attribution
+Items 3–6 + 9 + 11 are backend-invariant — the dual-log + attribution
 discipline is the same regardless of substrate. Item 11 (attribution
 ledger entry append) writes a file at the path
 `docs/decisions/ATTRIBUTION-LEDGER.md`; integration with retrieval layers (memory

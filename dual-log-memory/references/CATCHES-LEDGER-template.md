@@ -1,23 +1,23 @@
-﻿# Catches ledger template
+# Catches ledger template
 
 Drop into `docs/decisions/GOVERNANCE-CATCHES.md` at project setup.
 Append to the "## Catches" section over time.
 
-## File content (verbatim â€” copy into project)
+## File content (verbatim — copy into project)
 
 ```markdown
 # Catches ledger
 
 Lightweight evidence trail for the sunset-rules retirement audit (see
 `CLAUDE.md` sunset-rules section). Append when a rule catches a real
-issue â€” however the catch happened: by an automated check, by user
+issue — however the catch happened: by an automated check, by user
 report, or surfaced retroactively in review. The point is evidence,
 not blame.
 
 ## Format
 
 ```
-YYYY-MM-DD | <rule path in CLAUDE.md> | <one-line catch description> | <fix-log ref or â€”> | <status>
+YYYY-MM-DD | <rule path in CLAUDE.md> | <one-line catch description> | <fix-log ref or —> | <status>
 ```
 
 Pipe-separated. No pipes inside any field. Keep descriptions to one
@@ -25,9 +25,9 @@ line; richer context belongs in the linked fix-log.
 
 **Status** is one of:
 
-- `open` â€” the underlying broken state is not yet repaired
-- `mitigated` â€” workaround in place; root cause not fully resolved
-- `closed` â€” root cause repaired; the catch is purely historical
+- `open` — the underlying broken state is not yet repaired
+- `mitigated` — workaround in place; root cause not fully resolved
+- `closed` — root cause repaired; the catch is purely historical
 
 **Escalation rule:** entries with `open` status for >= 3 work-block
 closures auto-escalate. At each commit-of-record, scan for `open`
@@ -40,7 +40,7 @@ appended to the entry.
 Alongside catches, surface in each commit-of-record body which rules
 were *consulted* this work-block (consulted = considered before
 acting, not necessarily caught). This is the denominator for
-retirement decisions â€” a rule with 0 catches but >= 1 consultation
+retirement decisions — a rule with 0 catches but >= 1 consultation
 stays. Format:
 
 > Rules consulted: Pre-write check (x3), Hygiene check (x1)
@@ -50,24 +50,24 @@ noisy for the ledger; commit history is sufficient).
 
 ## Catches
 
-(empty â€” first catch goes here)
+(empty — first catch goes here)
 ```
 
-## How entries work â€” strict format
+## How entries work — strict format
 
 Each catch entry has four fields, pipe-separated. The format is
-load-bearing â€” sunset audits depend on it.
+load-bearing — sunset audits depend on it.
 
 1. **Date of catch** (YYYY-MM-DD)
 2. **Rule path in CLAUDE.md** (e.g., "UNCERTAINTY PROTOCOL > Five
    gates > Pre-write gate")
 3. **One-line description** of what got caught
-4. **Reference to the fix-log** if one was written (â€” if not)
+4. **Reference to the fix-log** if one was written (— if not)
 
 Pipes inside fields will break parsing. If a description needs detail,
 link the fix-log instead. Do not invent your own delimiter; do not
 nest entries; do not omit fields. When in doubt about whether to
-append an entry, append â€” over-recording is cheap, under-recording
+append an entry, append — over-recording is cheap, under-recording
 corrupts the audit.
 
 ## Why the ledger matters
@@ -77,7 +77,7 @@ ledger. Rules with 0 catches in the last N entries are flagged for
 retirement. The ledger gives the audit cheap evidence; without it,
 retirement decisions are guesswork.
 
-The format is intentionally minimal â€” heavy structure would make
+The format is intentionally minimal — heavy structure would make
 appending burdensome, which would mean entries don't get written,
 which would mean the audit has no evidence. A cheap-to-write ledger
 beats a structured-but-empty one.

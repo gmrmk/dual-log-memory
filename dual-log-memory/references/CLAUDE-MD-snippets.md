@@ -1,4 +1,4 @@
-﻿# CLAUDE.md snippets for dual-log-memory adoption
+# CLAUDE.md snippets for dual-log-memory adoption
 
 Sections to paste into a project's `CLAUDE.md` when adopting this
 skill. Three backend variants per section - pick the one that

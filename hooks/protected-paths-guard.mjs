@@ -1,4 +1,4 @@
-﻿// hooks/protected-paths-guard.mjs
+// hooks/protected-paths-guard.mjs
 //
 // PreToolUse(Bash) guard. Refuses a destructive shell operation
 // (rm / del / git rm / Move-Item / mv) whose target is a protected file: the
